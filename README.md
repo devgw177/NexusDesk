@@ -4,7 +4,7 @@ Sistema de gerenciamento de chamados de suporte técnico, desenvolvido em Python
 
 ## Status
 
-**Versão 0.4.1 — cadastro e validação de múltiplos chamados, armazenamento temporário em lista de dicionários e exibição automática do histórico ao finalizar os cadastros.**
+**Versão 0.5.0 — cadastro e validação de múltiplos chamados, histórico completo e consulta de um chamado específico pelo número, com tratamento de entradas inválidas.**
 
 ## Funcionalidades implementadas
 
@@ -21,8 +21,12 @@ Sistema de gerenciamento de chamados de suporte técnico, desenvolvido em Python
 - Organiza cada chamado em um dicionário com `numero`, `nome`, `problema` e `prioridade`.
 - Armazena esses dicionários em uma lista `chamados` enquanto o programa está em execução.
 - Exibe automaticamente ao final dos cadastros todos os chamados da execução, percorrendo a lista com `for`.
+- Solicita, após o histórico, um número de chamado para consulta.
+- Valida a entrada numérica com `int()` e `try/except ValueError`; entradas não conversíveis em inteiro geram uma nova solicitação.
+- Procura o número na lista `chamados` e exibe número, nome, problema e prioridade quando encontra o registro.
+- Exibe `Chamado não encontrado.` quando não existe um registro com o número informado.
 
-**Limitações conhecidas:** os chamados ficam apenas na memória durante a execução; não há persistência em arquivo ou banco de dados. O programa exibe o histórico completo ao terminar os cadastros, mas ainda não oferece pesquisa interativa de um chamado específico pelo número. A numeração recomeça em 1 a cada nova execução. As respostas `não` e `nao` encerram o programa.
+**Limitações conhecidas:** os chamados ficam apenas na memória durante a execução; não há persistência em arquivo ou banco de dados. A numeração recomeça em 1 a cada nova execução. O programa oferece apenas uma consulta por execução, após o cadastro e a listagem; ainda não há menu interativo para alternar entre as operações. As respostas `não` e `nao` encerram a etapa de cadastro e levam à exibição do histórico e à consulta.
 
 ## Como executar
 
@@ -80,6 +84,14 @@ Nome: Ana
 Problema: Internet sem conexão
 Prioridade: média
 
+=== CONSULTAR CHAMADO ===
+Digite o número do chamado: 2
+=== CHAMADO ENCONTRADO ===
+Número: 2
+Nome: Ana
+Problema: Internet sem conexão
+Prioridade: média
+
 NexusDesk encerrado.
 ```
 
@@ -92,11 +104,13 @@ NexusDesk encerrado.
 - **Versão 0.3.2:** padronização da prioridade `media` para `média` antes da apresentação do chamado.
 - **Versão 0.4.0:** criação de um dicionário por chamado e armazenamento dos registros em uma lista durante a execução, sem consulta interativa ou persistência permanente.
 - **Versão 0.4.1:** exibição do histórico de chamados ao terminar os cadastros, utilizando um `for` para percorrer os dicionários.
+- **Versão 0.5.0:** consulta de um chamado pelo número após a listagem, com validação da entrada numérica, busca nos registros e aviso quando o número não existe.
 
 ## Próximos passos planejados
 
 - Padronizar as mensagens exibidas no terminal e melhorar o acabamento do código.
-- Permitir pesquisar um chamado específico pelo número (a exibição do histórico completo já está implementada).
+- Criar um menu interativo para cadastrar, consultar, listar chamados e sair.
+- Permitir várias consultas sem reiniciar o programa.
 - Persistir os registros em arquivo ou banco de dados.
 - Criar testes automatizados.
 - Estruturar uma API conforme a evolução do projeto.
