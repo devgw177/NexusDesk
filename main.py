@@ -1,5 +1,5 @@
 # NexusDesk - Sistema de gerenciamento de chamados de TI
-# Versão 0.4.1 - Validação de dados dos chamados
+# Versão 0.5.0 - Consulta de chamados por número
 
 
 print("=== NEXUSDESK | SUPORTE DE TI ===")
@@ -67,5 +67,31 @@ for chamado in chamados:
     print("Problema:", chamado["problema"])
     print("Prioridade:", chamado["prioridade"])
     print()
+
+print("=== CONSULTAR CHAMADO ===")
+
+encontrado = False
+
+while True:
+    try:
+        numero_buscado = int(input("Digite o número do chamado: "))
+        
+        break 
+
+    except ValueError:
+        print("Entrada inválida.") 
+
+
+for chamado in chamados: 
+    if numero_buscado == chamado["numero"]:
+        print("=== CHAMADO ENCONTRADO ===")
+        encontrado = True
+        print("Número:", chamado["numero"])
+        print("Nome:", chamado["nome"])
+        print("Problema:", chamado["problema"])
+        print("Prioridade:", chamado["prioridade"])
+
+if not encontrado: 
+    print("Chamado não encontrado.")
 
 print("\nNexusDesk encerrado.")
